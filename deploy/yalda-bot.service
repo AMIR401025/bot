@@ -1,0 +1,15 @@
+[Unit]
+Description=Yalda Telegram Bot
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=YOUR_USER
+WorkingDirectory=/opt/yalda/bot
+ExecStart=/opt/yalda/bot/.venv/bin/python main.py
+Restart=always
+RestartSec=5
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

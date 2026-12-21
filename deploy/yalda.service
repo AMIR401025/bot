@@ -1,0 +1,20 @@
+[Unit]
+Description=Yalda Telegram bot (polling)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=yalda
+Group=yalda
+WorkingDirectory=/opt/yalda/bot
+ExecStart=/opt/yalda/bot/.venv/bin/python /opt/yalda/bot/main.py
+Restart=on-failure
+RestartSec=10
+Environment=PYTHONUNBUFFERED=1
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,7 @@
+.env
+state.db*
+.venv/
+__pycache__/
+*.py[cod]
+bot.log*
+backups/
